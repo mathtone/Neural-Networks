@@ -129,7 +129,6 @@ namespace NeuralNeworks.Explorer.ViewModels {
 
 		void UpdateMap() {
 			var rand = new Random();
-			//lock (locker) {
 			bitMap.Lock();
 			unsafe
 			{
@@ -173,7 +172,8 @@ namespace NeuralNeworks.Explorer.ViewModels {
 				var width = (int)Math.Sqrt(network.Layers[0].Neurons.Length);
 				Application.Current.Dispatcher.Invoke(() => {
 					BitMap = new WriteableBitmap(width, width, 96, 96, PixelFormats.Rgb24, null);
-					BitMap.Dispatcher.Invoke(UpdateMap);
+					//BitMap.Dispatcher.Invoke(UpdateMap);
+					UpdateMap();
 				});
 				Status = "Ready";
 				ReadyToTrain = true;
