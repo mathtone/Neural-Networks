@@ -9,7 +9,6 @@ namespace NeuralNetworks {
 	public abstract class Neuron {
 
 		protected static Random random = new Random();
-		//protected static Range<double> randRange = new Range<double>(0.0, 1.0);
 		public double[] InputWeights;
 
 		public double Output { get; protected set; }

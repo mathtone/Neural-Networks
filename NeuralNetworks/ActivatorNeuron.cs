@@ -19,10 +19,6 @@ namespace NeuralNetworks {
 			var sum = 0.0;
 			var l = this.InputWeights.Length;
 
-			//// check for corrent input vector
-			//if (input.Length != l)
-			//	throw new ArgumentException("Input length does not equal length of input weights");
-
 			// compute weighted sum of inputs
 			for (var i = 0; i < l; i++) {
 				sum += InputWeights[i] * input[i];

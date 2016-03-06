@@ -14,7 +14,8 @@ namespace NeuralNeworks.Explorer.ViewModels {
 			set { base.SetProperty(ref title, value); }
 		}
 
-		public ClusteringDemoVM ClusteringDemo { get; } = new ClusteringDemoVM();
+		public ClusteringDemoVM ClusteringDemo { get; }	= new ClusteringDemoVM();
+
 		public ApplicationVM() {
 			Title = "C# Neural Networks";
 		}

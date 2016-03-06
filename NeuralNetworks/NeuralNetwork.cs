@@ -21,6 +21,8 @@ namespace NeuralNetworks {
 
 		public virtual double[] Compute(double[] input) {
 			var output = input;
+			//Double[] output = new double[input.Length];
+			//input.CopyTo(output,0);
 
 			foreach (var layer in Layers) {
 				output = layer.Compute(output);
