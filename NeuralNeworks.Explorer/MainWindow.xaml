@@ -13,6 +13,6 @@
 		Height="350"
 		Width="525">
 
-	<Controls:ClusteringDemoScreen DataContext="{Binding ClusteringDemo}"/>
+    <Controls:ClusteringDemoScreen DataContext="{Binding ClusteringDemo}" />
 
 </Window>

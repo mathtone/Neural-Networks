@@ -29,7 +29,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		string status;
 		WriteableBitmap bitMap;
 		bool running;
-
+		int mapWidth = 100;
 		public string Status {
 			get { return status; }
 			set { SetProperty(ref status, value); }
@@ -38,6 +38,11 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		public WriteableBitmap BitMap {
 			get { return bitMap; }
 			set { SetProperty(ref bitMap, value); }
+		}
+
+		public int MapWidth{
+			get { return mapWidth; }
+			set { SetProperty(ref mapWidth, value); }
 		}
 
 		public double Iterations {
@@ -67,15 +72,15 @@ namespace NeuralNeworks.Explorer.ViewModels {
 
 		public bool Training {
 			get { return training; }
-			set { SetProperty(ref training, value);}
+			set { SetProperty(ref training, value); }
 		}
 
 		public DelegateCommand TrainCommand { get; protected set; }
 		public DelegateCommand ResetCommand { get; protected set; }
 		public DelegateCommand StopCommand { get; protected set; }
-		
+
 		public ClusteringDemoVM() {
-			
+
 			TrainCommand = new DelegateCommand(TrainNetwork);
 			ResetCommand = new DelegateCommand(Reset);
 			StopCommand = new DelegateCommand(() => { running = false; });
@@ -95,7 +100,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 					var fixedLearningRate = learningRate / 10.0;
 					var driftingLearningRate = fixedLearningRate * 9.0;
 					var maxIterations = Iterations + currentIteration;
-					
+
 					running = true;
 
 					while (CurrentIteration < maxIterations && running) {
@@ -115,6 +120,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 						CurrentIteration++;
 						i++;
 					}
+
 					bitMap.Dispatcher.Invoke(UpdateMap);
 					Status = "Ready";
 					Training = false;
@@ -161,7 +167,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 				CurrentIteration = 0;
 				ReadyToTrain = false;
 				network = new NeuralNetwork();
-				var l1 = new Layer(new DeltaNeuron[100 * 100]);
+				var l1 = new Layer(new DeltaNeuron[mapWidth * mapWidth]);
 
 				for (var i = 0; i < l1.Neurons.Length; i++) {
 					l1.Neurons[i] = new DeltaNeuron(3);

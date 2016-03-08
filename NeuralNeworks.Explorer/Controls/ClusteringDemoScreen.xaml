@@ -22,7 +22,11 @@
 			<TextBlock Text="{Binding Status}" DockPanel.Dock="Bottom" Margin="5,0,0,0"/>
 			<StackPanel Orientation="Vertical" Width="150" DockPanel.Dock="Right" Margin="5">
 				<TextBlock Text="Parameters" HorizontalAlignment="Center" />
-				<Grid >
+                <Grid >
+                    <TextBlock Text="Map Width" HorizontalAlignment="Left"/>
+                    <TextBox Width="50" HorizontalAlignment="Right" Text="{Binding MapWidth}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
+                </Grid>
+                <Grid >
 					<TextBlock Text="Iterations" HorizontalAlignment="Left"/>
 					<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding Iterations}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
 				</Grid>
@@ -42,7 +46,7 @@
 			</StackPanel>
 			<DockPanel>
 				<TextBlock Text="Map" DockPanel.Dock="Top" HorizontalAlignment="Center"/>
-				<Border BorderBrush="Black" BorderThickness="1" Margin="5">
+				<Border BorderBrush="Black" BorderThickness="1" Margin="5" Background="Black">
 					<Image Source="{Binding BitMap}"/>
 				</Border>
 			</DockPanel>
