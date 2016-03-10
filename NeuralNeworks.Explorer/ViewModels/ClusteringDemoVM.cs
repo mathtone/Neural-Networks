@@ -24,6 +24,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		int currentIteration;
 		double iterations = 1000;
 		int clusterRadius = 7;
+		int mapWidth = 100;
 		bool readyToTrain = false;
 		bool training = false;
 		string status;
@@ -38,6 +39,11 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		public WriteableBitmap BitMap {
 			get { return bitMap; }
 			set { SetProperty(ref bitMap, value); }
+		}
+
+		public int MapWidth{
+			get { return mapWidth; }
+			set { SetProperty(ref mapWidth, value); }
 		}
 
 		public double Iterations {
@@ -161,7 +167,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 				CurrentIteration = 0;
 				ReadyToTrain = false;
 				network = new NeuralNetwork();
-				var l1 = new Layer(new DeltaNeuron[100 * 100]);
+				var l1 = new Layer(new DeltaNeuron[MapWidth * MapWidth]);
 
 				for (var i = 0; i < l1.Neurons.Length; i++) {
 					l1.Neurons[i] = new DeltaNeuron(3);

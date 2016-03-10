@@ -2,9 +2,22 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:NeuralNeworks.Explorer"
+			 xmlns:ctl="clr-namespace:NeuralNeworks.Explorer.Controls"
 			 xmlns:vm="clr-namespace:NeuralNeworks.Explorer.ViewModels"
              StartupUri="MainWindow.xaml">
 	<Application.Resources>
 		<vm:ApplicationVM x:Key="applicationVM"/>
+
+		
+		<Style TargetType="{x:Type Window}">
+			<Setter Property="Background" Value="Black"/>
+		</Style>
+
+		<Style x:Key="controlBase" TargetType="{x:Type Control}">
+			<Setter Property="Background" Value="Black"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+		<Style TargetType="{x:Type ctl:ClusteringDemoScreen}" BasedOn="{StaticResource controlBase}"/>
+
 	</Application.Resources>
 </Application>
