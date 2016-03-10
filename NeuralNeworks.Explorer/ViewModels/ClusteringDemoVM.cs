@@ -30,6 +30,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		WriteableBitmap bitMap;
 		bool running;
 		int mapWidth = 100;
+
 		public string Status {
 			get { return status; }
 			set { SetProperty(ref status, value); }
