@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:NeuralNeworks.Explorer"
         xmlns:Controls="clr-namespace:NeuralNeworks.Explorer.Controls"
 		x:Class="NeuralNeworks.Explorer.MainWindow"
-		
         mc:Ignorable="d"
+		Style="{StaticResource blackBG}"
         DataContext="{StaticResource applicationVM}"
 		Title="{Binding Title}"
 		Height="350"

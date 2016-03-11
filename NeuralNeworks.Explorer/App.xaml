@@ -8,15 +8,15 @@
 	<Application.Resources>
 		<vm:ApplicationVM x:Key="applicationVM"/>
 
-		
-		<Style TargetType="{x:Type Window}">
+
+		<Style x:Key="blackBG" TargetType="{x:Type Window}">
 			<Setter Property="Background" Value="Black"/>
 		</Style>
 
 		<Style x:Key="controlBase" TargetType="{x:Type Control}">
-			<Setter Property="Background" Value="Black"/>
 			<Setter Property="Foreground" Value="White"/>
 		</Style>
+
 		<Style TargetType="{x:Type ctl:ClusteringDemoScreen}" BasedOn="{StaticResource controlBase}"/>
 
 	</Application.Resources>
