@@ -21,5 +21,9 @@ namespace NeuralNeworks.Explorer.Controls {
 		public ClusteringDemoScreen() {
 			InitializeComponent();
 		}
+
+		private void CheckBox_Checked(object sender, RoutedEventArgs e) {
+
+		}
 	}
 }

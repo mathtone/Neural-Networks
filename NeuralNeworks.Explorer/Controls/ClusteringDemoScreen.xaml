@@ -19,30 +19,50 @@
 	</i:Interaction.Triggers>
 	<DockPanel>
 		<DockPanel >
-			
+
 			<StackPanel Orientation="Vertical" Width="150" DockPanel.Dock="Right" Margin="5">
 				<TextBlock Text="Parameters" HorizontalAlignment="Center" />
-				<Grid >
-					<TextBlock Text="Map Width" HorizontalAlignment="Left"/>
-					<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding MapWidth}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
-				</Grid>
-				<Grid >
-					<TextBlock Text="Iterations" HorizontalAlignment="Left"/>
-					<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding Iterations}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
-				</Grid>
-				<Grid >
-					<TextBlock Text="IQ" HorizontalAlignment="Left"/>
-					<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding LearningRate}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
-				</Grid>
-				<Grid >
-					<TextBlock Text="Cluster Radius" HorizontalAlignment="Left"/>
-					<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding ClusterRadius}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
-				</Grid>
-				<TextBlock Text="Current Iteration" HorizontalAlignment="Center" />
-				<TextBlock Text="{Binding CurrentIteration}" HorizontalAlignment="Center" />
-				<Button Content="GO" Margin="4" Command="{Binding TrainCommand}" Visibility="{Binding ReadyToTrain, Converter={StaticResource BoolToVis}}"/>
-				<Button Content="STOP" Margin="4" Command="{Binding StopCommand}" Visibility="{Binding Training, Converter={StaticResource BoolToVis}}"/>
-				<Button Content="RESET" Margin="4" Command="{Binding ResetCommand}" />
+				<Border BorderThickness="1" BorderBrush="White">
+					<StackPanel Orientation="Vertical" Margin="2">
+						<Grid >
+							<TextBlock Text="Map Width" HorizontalAlignment="Left"/>
+							<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding MapWidth}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
+						</Grid>
+						<Grid >
+							<TextBlock Text="Iterations" HorizontalAlignment="Left"/>
+							<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding Iterations}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
+						</Grid>
+						<Grid >
+							<TextBlock Text="IQ" HorizontalAlignment="Left"/>
+							<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding LearningRate}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
+						</Grid>
+						<Grid >
+							<TextBlock Text="Cluster Radius" HorizontalAlignment="Left"/>
+							<TextBox Width="50" HorizontalAlignment="Right" Text="{Binding ClusterRadius}" IsEnabled="{Binding ReadyToTrain, Mode=OneWay}"/>
+						</Grid>
+						<TextBlock Text="Current Iteration" HorizontalAlignment="Center" />
+						<TextBlock Text="{Binding CurrentIteration}" HorizontalAlignment="Center" />
+					</StackPanel>
+				</Border>
+				<TextBlock Text="Channels" HorizontalAlignment="Center"/>
+				<Border BorderThickness="1" BorderBrush="White" VerticalAlignment="Bottom">
+					<StackPanel Orientation="Vertical" Margin="2">
+						<CheckBox Content="Red" IsChecked="{Binding ShowRed}"/>
+						<CheckBox Content="Green" IsChecked="{Binding ShowGreen}"/>
+						<CheckBox Content="Blue" IsChecked="{Binding ShowBlue}"/>
+						<CheckBox Content="Grayscale" IsChecked="{Binding ShowGrayscale}"/>
+						<!--<Button Content="GO" Margin="4" Command="{Binding TrainCommand}" Visibility="{Binding ReadyToTrain, Converter={StaticResource BoolToVis}}"/>
+						<Button Content="STOP" Margin="4" Command="{Binding StopCommand}" Visibility="{Binding Training, Converter={StaticResource BoolToVis}}"/>
+						<Button Content="RESET" Margin="4" Command="{Binding ResetCommand}" />-->
+					</StackPanel>
+				</Border>
+				<Border BorderThickness="1" BorderBrush="White" VerticalAlignment="Bottom">
+					<StackPanel Orientation="Vertical" Margin="2">
+						<Button Content="GO" Margin="4" Command="{Binding TrainCommand}" Visibility="{Binding ReadyToTrain, Converter={StaticResource BoolToVis}}"/>
+						<Button Content="STOP" Margin="4" Command="{Binding StopCommand}" Visibility="{Binding Training, Converter={StaticResource BoolToVis}}"/>
+						<Button Content="RESET" Margin="4" Command="{Binding ResetCommand}" />
+					</StackPanel>
+				</Border>
 			</StackPanel>
 			<DockPanel>
 				<TextBlock Text="Map" DockPanel.Dock="Top" HorizontalAlignment="Center"/>

@@ -30,6 +30,10 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		string status;
 		WriteableBitmap bitMap;
 		bool running;
+		bool showRed;
+		bool showGreen;
+		bool showBlue;
+		bool showgrayScale;
 
 		public string Status {
 			get { return status; }
@@ -74,6 +78,37 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		public bool Training {
 			get { return training; }
 			set { SetProperty(ref training, value);}
+		}
+
+		public bool ShowRed {
+			get { return showRed; }
+			set {
+				SetProperty(ref showRed, value);
+				UpdateMap();
+			}
+		}
+
+		public bool ShowGreen {
+			get {return showGreen;}
+			set {
+				SetProperty(ref showGreen, value);
+				UpdateMap();
+			}
+		}
+
+		public bool ShowBlue {
+			get { return showBlue; }
+			set { SetProperty(ref showBlue, value);
+				UpdateMap();
+			}
+		}
+
+		public bool ShowGrayscale{
+			get { return showgrayScale; }
+			set {
+				SetProperty(ref showgrayScale, value);
+				UpdateMap();
+			}
 		}
 
 		public DelegateCommand TrainCommand { get; protected set; }
@@ -150,9 +185,21 @@ namespace NeuralNeworks.Explorer.ViewModels {
 					for (var x = 0; x < w; x++, i++) {
 						var loc = y * s + x * bpp;
 						var weights = neurons[i].InputWeights;
-						pbuff[loc] = (byte)weights[0];
-						pbuff[loc + 1] = (byte)weights[1];
-						pbuff[loc + 2] = (byte)weights[2];
+						var r = ShowRed ? weights[0] : 0;
+						var g = ShowGreen ? weights[1] : 0;
+						var b = ShowBlue ? weights[2] : 0;
+						if (showgrayScale) {
+							var f = 1d/(Convert.ToInt32(showRed) + Convert.ToInt32(showGreen) + Convert.ToInt32(showBlue));
+							var gray = (byte)(f * r + f * g + f * b);
+							pbuff[loc] = gray;
+							pbuff[loc + 1] = gray;
+							pbuff[loc + 2] = gray;
+						}
+						else {
+							pbuff[loc] = (byte)r;
+							pbuff[loc + 1] = (byte)g;
+							pbuff[loc + 2] = (byte)b;
+						}
 					}
 				}
 			}

@@ -29,5 +29,12 @@ namespace Mathtone.MVVM {
 		public ViewModel(T item) {
 			this.Item = item;
 		}
+
+		protected void SetProperty<T>(ref T storage, T value, params string[] propertyNames) {
+			storage = value;
+			foreach(var name in propertyNames) {
+				base.OnPropertyChanged(name);
+			}
+		}
 	}
 }
