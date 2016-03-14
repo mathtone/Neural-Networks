@@ -30,10 +30,10 @@ namespace NeuralNeworks.Explorer.ViewModels {
 		string status;
 		WriteableBitmap bitMap;
 		bool running;
-		bool showRed;
-		bool showGreen;
-		bool showBlue;
-		bool showgrayScale;
+		bool showRed = true;
+		bool showGreen = true;
+		bool showBlue = true;
+		bool showgrayScale = false;
 
 		public string Status {
 			get { return status; }
