@@ -1,22 +1,13 @@
-﻿using Mathtone.MVVM;
-using NeuralNetworks;
+﻿using NeuralNetworks;
 using NeuralNetworks.Training;
 using Prism.Commands;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 
 namespace NeuralNeworks.Explorer.ViewModels {
 
-	public class ClusteringDemoVM : Screen {
+	public class ClusteringDemoVM : Mathtone.MVVM.Screen {
 
 		NeuralNetwork network;
 		object locker = new object();
@@ -223,7 +214,7 @@ namespace NeuralNeworks.Explorer.ViewModels {
 
 				network.Layers.Add(l1);
 				var width = (int)Math.Sqrt(network.Layers[0].Neurons.Length);
-				Application.Current.Dispatcher.Invoke(() => {
+				System.Windows.Application.Current.Dispatcher.Invoke(() => {
 					BitMap = new WriteableBitmap(width, width, 96, 96, PixelFormats.Rgb24, null);
 					UpdateMap();
 				});

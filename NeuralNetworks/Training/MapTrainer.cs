@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace NeuralNetworks.Training {
+﻿namespace NeuralNetworks.Training {
 	public class MapTrainer {
 
 		int width;

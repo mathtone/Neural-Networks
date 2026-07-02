@@ -1,9 +1,4 @@
 ﻿using Mathtone.MVVM;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace NeuralNeworks.Explorer.ViewModels {
 	public class ApplicationVM : ViewModel {
